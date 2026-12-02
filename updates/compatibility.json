@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "revision": 14,
+  "revision": 15,
   "app": {
-    "versionCode": 15,
-    "versionName": "1.2.12",
+    "versionCode": 16,
+    "versionName": "1.2.13",
     "updateUrl": "https://github.com/zk1047740032/WeNotes/releases",
-    "releaseNotes": "- 移除应用内的底部小弹窗，包括进入笔记阅读页、翻到首尾页，以及复制、收藏和保存时的浮动提示。\n- 图片保存结果和应用更新错误直接显示在对应页面上。",
+    "releaseNotes": "- 适配微信读书接口 1.0.6，恢复书架、笔记与阅读统计同步。\n- 收到微信读书的接口升级提示时，继续使用已成功返回的数据完成同步。",
     "apk": {
-      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.2.12/WeNote-1.2.12.apk",
-      "size": 3355856,
-      "sha256": "617e1550c9f7baa3799a3e15021fc8485f686e8b149779e4b58512ecd278f85b",
+      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.2.13/WeNote-1.2.13.apk",
+      "size": 3355532,
+      "sha256": "d334fe3135aa107515fc7d5cfdf783082f931f31b0cce4a0402b271102aaf3d9",
       "signerSha256": "7fa56310217debfb9b53b33c7c944be31eee842bfe53f8cbe0eea777aa3a69e5"
     }
   },
