@@ -11,7 +11,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -122,8 +121,6 @@ public final class QuoteShareActivity extends Activity {
             catch (IOException | RuntimeException error) { saved = false; }
             boolean success = saved;
             runOnUiThread(() -> {
-                Toast.makeText(context, success ? R.string.quote_image_saved : R.string.quote_image_save_failed,
-                        Toast.LENGTH_SHORT).show();
                 if (isDestroyed() || isFinishing()) return;
                 saving = false;
                 save.setEnabled(true);
@@ -140,7 +137,7 @@ public final class QuoteShareActivity extends Activity {
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
             if (image == null) pendingSave = true;
             else saveImage();
-        } else Toast.makeText(this, R.string.quote_image_permission_denied, Toast.LENGTH_SHORT).show();
+        } else status.setText(R.string.quote_image_permission_denied);
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {

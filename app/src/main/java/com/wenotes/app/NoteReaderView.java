@@ -27,7 +27,6 @@ import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.animation.DecelerateInterpolator;
-import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -359,7 +358,7 @@ final class NoteReaderView extends View {
             } else if (!moved) {
                 if (pageCount() == 0 || downX > getWidth() * 0.3f && downX < getWidth() * 0.7f) performClick();
                 else turnPage(downX < getWidth() * 0.3f ? -1 : 1);
-            } else if (dragging && pageCount() > 0) boundary(dx < 0 ? 1 : -1);
+            }
             releaseVelocity();
         } else if (action == MotionEvent.ACTION_CANCEL || action == MotionEvent.ACTION_POINTER_DOWN) {
             gestureActive = false;
@@ -386,7 +385,7 @@ final class NoteReaderView extends View {
 
     private boolean turnPage(int direction) {
         if (animator != null) return false;
-        if (!preview(direction)) { if (pageCount() > 0) boundary(direction); return false; }
+        if (!preview(direction)) return false;
         topCorner = false;
         bend = getHeight() * 0.18f;
         progress = 0;
@@ -430,10 +429,6 @@ final class NoteReaderView extends View {
         turnDirection = 0;
         dragging = false;
         gestureActive = false;
-    }
-
-    private void boundary(int direction) {
-        Toast.makeText(getContext(), direction > 0 ? R.string.reader_last_page : R.string.reader_first_page, Toast.LENGTH_SHORT).show();
     }
 
     private void releaseVelocity() { if (velocity != null) { velocity.recycle(); velocity = null; } }

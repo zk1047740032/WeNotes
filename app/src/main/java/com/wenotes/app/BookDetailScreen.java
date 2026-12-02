@@ -19,7 +19,6 @@ import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import org.json.JSONObject;
 
@@ -262,11 +261,8 @@ final class BookDetailScreen {
 
     private void copy(BookNote note) {
         String value = note.quote.isEmpty() ? note.content : note.content.isEmpty() ? note.quote : note.quote + "\n\n" + note.content;
-        if (value.isEmpty()) Toast.makeText(activity, R.string.no_text_content, Toast.LENGTH_SHORT).show();
-        else {
-            activity.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(activity.getString(R.string.book_notes), value));
-            Toast.makeText(activity, R.string.note_copied, Toast.LENGTH_SHORT).show();
-        }
+        if (value.isEmpty()) return;
+        activity.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(activity.getString(R.string.book_notes), value));
     }
 
     private final class Row {
@@ -360,7 +356,7 @@ final class BookDetailScreen {
                 favorite.setContentDescription(activity.getString(starred ? R.string.unfavorite_note : R.string.favorite_note));
                 favorite.setOnClickListener(clicked -> {
                     try { favorites.toggle(row.entry); show(activity.snapshot); }
-                    catch (IllegalStateException error) { Toast.makeText(activity, R.string.favorite_save_failed, Toast.LENGTH_SHORT).show(); }
+                    catch (IllegalStateException error) { favorite.announceForAccessibility(activity.getString(R.string.favorite_save_failed)); }
                 });
                 body.setOnLongClickListener(clicked -> { copy(note); return true; });
             }

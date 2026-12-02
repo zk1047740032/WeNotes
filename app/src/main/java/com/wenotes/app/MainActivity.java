@@ -14,7 +14,6 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -173,13 +172,10 @@ public final class MainActivity extends Activity {
             else favoriteStore.add(favorite);
             quoteCard.setActivated(!saved);
             quoteCard.playFavoriteSweep();
-            if (saved) Toast.makeText(this, R.string.quote_removed, Toast.LENGTH_SHORT).show();
-            else {
-                quoteCard.announceForAccessibility(getString(R.string.quote_saved));
-            }
+            quoteCard.announceForAccessibility(getString(saved ? R.string.quote_removed : R.string.quote_saved));
             return true;
         } catch (IllegalStateException error) {
-            Toast.makeText(this, R.string.favorite_save_failed, Toast.LENGTH_SHORT).show();
+            quoteCard.announceForAccessibility(getString(R.string.favorite_save_failed));
             return false;
         }
     }

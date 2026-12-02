@@ -12,7 +12,6 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -115,7 +114,7 @@ public final class ConnectionActivity extends Activity {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.key_help_url))));
         } catch (ActivityNotFoundException error) {
-            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show();
+            syncStatus.setText(R.string.no_browser);
         }
     }
 
@@ -173,7 +172,6 @@ public final class ConnectionActivity extends Activity {
             SecretStore.forAi(this).save(entered);
             aiKeyField.setText("");
             refreshUi();
-            Toast.makeText(this, R.string.ai_key_save_success, Toast.LENGTH_SHORT).show();
         } catch (Exception error) {
             aiKeyStatus.setText(getString(R.string.save_key_failed, error.getClass().getSimpleName()));
         }
@@ -228,7 +226,7 @@ public final class ConnectionActivity extends Activity {
         try {
             startActivity(new Intent(this, AppUpdateActivity.class));
         } catch (ActivityNotFoundException error) {
-            Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show();
+            ((TextView) findViewById(R.id.update_status)).setText(R.string.no_browser);
         }
     }
 }

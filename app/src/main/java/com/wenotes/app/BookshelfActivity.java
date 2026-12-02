@@ -13,7 +13,6 @@ import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.time.Instant;
 import java.time.ZoneId;
@@ -197,10 +196,8 @@ public final class BookshelfActivity extends LibraryActivity {
                         try {
                             favoriteStore.toggle(book);
                             showLibrary();
-                            Toast.makeText(BookshelfActivity.this, saved ? R.string.book_favorite_removed
-                                    : R.string.book_favorite_saved, Toast.LENGTH_SHORT).show();
                         } catch (IllegalStateException error) {
-                            Toast.makeText(BookshelfActivity.this, R.string.favorite_save_failed, Toast.LENGTH_SHORT).show();
+                            summary.setText(R.string.favorite_save_failed);
                         }
                     } : null);
             cover.setOnClickListener(button -> startActivity(new Intent(BookshelfActivity.this, BookNotesActivity.class)

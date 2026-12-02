@@ -14,7 +14,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
 
@@ -31,6 +30,7 @@ public final class AppUpdateActivity extends Activity {
     private SharedPreferences metadataPrefs;
     private boolean checking;
     private boolean verifying;
+    private int actionError;
     private ApkUpdateSpec selected;
     private final SharedPreferences.OnSharedPreferenceChangeListener listener = (prefs, key) -> runOnUiThread(this::refresh);
 
@@ -62,6 +62,7 @@ public final class AppUpdateActivity extends Activity {
     }
 
     private void check(boolean force) {
+        actionError = 0;
         checking = true;
         refresh();
         ApiUpdateManager.checkAsync(this, force, () -> {
@@ -109,6 +110,10 @@ public final class AppUpdateActivity extends Activity {
         else if ("waiting".equals(state)) downloadStatus.setText(R.string.app_update_waiting);
         else if (ready) downloadStatus.setText(R.string.app_update_ready);
         else if (same && "failed".equals(state)) downloadStatus.setText(AppUpdateManager.errorMessage(downloadPrefs.getString("error", "")));
+        if (actionError != 0) {
+            downloadStatus.setVisibility(View.VISIBLE);
+            downloadStatus.setText(actionError);
+        }
         Button action = findViewById(R.id.app_update_action);
         action.setVisibility(selected != null || snapshot.appUpdateAvailable() ? View.VISIBLE : View.GONE);
         action.setEnabled(!busy && !verifying);
@@ -121,9 +126,10 @@ public final class AppUpdateActivity extends Activity {
     }
 
     private void performAction() {
+        actionError = 0;
         if (selected == null) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(new ApiUpdateManager(this).snapshot().configuration.updateUrl))); }
-            catch (ActivityNotFoundException error) { Toast.makeText(this, R.string.no_browser, Toast.LENGTH_LONG).show(); }
+            catch (ActivityNotFoundException error) { showError(R.string.no_browser); }
             return;
         }
         ApkUpdateSpec saved = AppUpdateManager.savedSpec(this);
@@ -146,7 +152,7 @@ public final class AppUpdateActivity extends Activity {
                 .setPositiveButton(R.string.app_update_open_settings, (dialog, which) -> {
                     try { startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                             Uri.parse("package:" + getPackageName())), INSTALL_PERMISSION); }
-                    catch (ActivityNotFoundException error) { Toast.makeText(this, R.string.app_update_installer_unavailable, Toast.LENGTH_LONG).show(); }
+                    catch (ActivityNotFoundException error) { showError(R.string.app_update_installer_unavailable); }
                 }).show();
     }
 
@@ -155,7 +161,7 @@ public final class AppUpdateActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (request != INSTALL_PERMISSION) return;
         if (getPackageManager().canRequestPackageInstalls()) installDownloaded();
-        else Toast.makeText(this, R.string.app_update_permission_denied, Toast.LENGTH_LONG).show();
+        else showError(R.string.app_update_permission_denied);
     }
 
     private void installDownloaded() {
@@ -188,7 +194,7 @@ public final class AppUpdateActivity extends Activity {
                     install.setClipData(ClipData.newRawUri("update", uri));
                     startActivity(install);
                 } catch (ActivityNotFoundException | SecurityException error) {
-                    Toast.makeText(this, R.string.app_update_installer_unavailable, Toast.LENGTH_LONG).show();
+                    showError(R.string.app_update_installer_unavailable);
                 }
                 refresh();
             });
@@ -196,8 +202,13 @@ public final class AppUpdateActivity extends Activity {
     }
 
     private void showError(Exception error) {
-        Toast.makeText(this, AppUpdateManager.errorMessage(error instanceof UpdateException
-                ? ((UpdateException) error).kind : "network"), Toast.LENGTH_LONG).show();
+        showError(AppUpdateManager.errorMessage(error instanceof UpdateException
+                ? ((UpdateException) error).kind : "network"));
+    }
+
+    private void showError(int message) {
+        actionError = message;
+        refresh();
     }
 
     private static String size(long bytes) { return String.format(Locale.getDefault(), "%.1f MB", bytes / (1024.0 * 1024)); }

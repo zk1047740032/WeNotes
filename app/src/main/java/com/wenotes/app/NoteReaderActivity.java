@@ -9,7 +9,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -85,7 +84,6 @@ public final class NoteReaderActivity extends LibraryActivity {
             return insets;
         });
         setControlsVisible(state != null && state.getBoolean("reader_controls"));
-        if (state == null) Toast.makeText(this, R.string.reader_hint, Toast.LENGTH_LONG).show();
     }
 
     private void setControlsVisible(boolean visible) {
