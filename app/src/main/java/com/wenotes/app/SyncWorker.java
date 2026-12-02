@@ -75,7 +75,7 @@ public final class SyncWorker extends Worker {
                 statistics = ReadingStatistics.fetch(api, Instant.now().getEpochSecond(), ZoneId.systemDefault(),
                         () -> isStopped() || generation != store.generation());
                 statisticsUpdated = true;
-            } catch (WeReadApi.UpgradeRequiredException | CancellationException | InterruptedException error) {
+            } catch (CancellationException | InterruptedException error) {
                 throw error;
             } catch (Exception ignored) {
                 // Statistics are optional: preserve both existing durations and successfully fetched notes.

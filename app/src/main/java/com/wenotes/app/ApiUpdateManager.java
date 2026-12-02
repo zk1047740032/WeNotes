@@ -79,7 +79,6 @@ final class ApiUpdateManager implements WeReadApi.Profiles {
     }
 
     @Override public UpdateConfiguration.Profile current() { return snapshot().profile; }
-    @Override public void refresh() { check(true); }
 
     Snapshot snapshot() {
         try {

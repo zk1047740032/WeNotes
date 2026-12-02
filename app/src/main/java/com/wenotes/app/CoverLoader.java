@@ -86,10 +86,7 @@ final class CoverLoader {
                     editor.apply();
                 }
                 main.post(() -> { if (!disposed && generation == store.generation()) refreshed.run(); });
-            } catch (Exception error) {
-                if (error instanceof WeReadApi.UpgradeRequiredException) {
-                    store.setStatus("同步失败：" + error.getMessage(), generation);
-                }
+            } catch (Exception ignored) {
                 // Keep the readable book placeholder when offline or the account is unavailable.
             }
         });

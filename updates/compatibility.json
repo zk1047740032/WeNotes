@@ -19,6 +19,12 @@
       "adapter": "weread-library-v1",
       "minAppVersionCode": 2,
       "pageSize": 100
+    },
+    {
+      "skillVersion": "1.0.6",
+      "adapter": "weread-library-v1",
+      "minAppVersionCode": 2,
+      "pageSize": 100
     }
   ]
 }

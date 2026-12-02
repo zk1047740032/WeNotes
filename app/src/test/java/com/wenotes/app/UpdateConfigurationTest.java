@@ -35,9 +35,11 @@ public final class UpdateConfigurationTest {
         String json = new String(Files.readAllBytes(Paths.get(System.getProperty("wenotes.updateConfig"))),
                 StandardCharsets.UTF_8);
         UpdateConfiguration configuration = UpdateConfiguration.parse(json);
-        UpdateConfiguration.Profile profile = configuration.choose("1.0.5", BuildConfig.VERSION_CODE, null);
+        UpdateConfiguration.Profile profile = configuration.choose("", BuildConfig.VERSION_CODE, null);
         assertNotNull(profile);
-        assertEquals("1.0.5", profile.version);
+        assertEquals("1.0.6", profile.version);
+        assertEquals(100, profile.pageSize);
+        assertEquals("1.0.6", configuration.choose("1.0.6", 2, baseline()).version);
         assertEquals(BuildConfig.VERSION_CODE, configuration.appVersionCode);
         assertEquals(BuildConfig.VERSION_NAME, configuration.appVersionName);
     }

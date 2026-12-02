@@ -225,11 +225,9 @@ final class BookDetailScreen {
                 BookDetails updated = previous;
                 JSONObject parameters = new JSONObject().put("bookId", bookId);
                 try { updated = updated.withInfo(api.call("/book/info", parameters)); }
-                catch (WeReadApi.UpgradeRequiredException error) { throw error; }
                 catch (Exception ignored) { /* Reading progress may still be available. */ }
                 if (Thread.currentThread().isInterrupted()) return;
                 try { updated = updated.withProgress(api.call("/book/getprogress", parameters)); }
-                catch (WeReadApi.UpgradeRequiredException error) { throw error; }
                 catch (Exception ignored) { /* Keep the last successfully cached reading data. */ }
                 if (disposed || generation != activity.store.generation()
                         || !key.equals(new SecretStore(activity).read())) return;
@@ -238,8 +236,6 @@ final class BookDetailScreen {
                 activity.runOnUiThread(() -> {
                     if (!disposed && generation == activity.store.generation()) { details = result; bindBook(); }
                 });
-            } catch (WeReadApi.UpgradeRequiredException error) {
-                activity.store.setStatus(error.getMessage(), generation);
             } catch (Exception ignored) { /* Offline use keeps the book and notes readable. */ }
         });
     }

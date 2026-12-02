@@ -12,14 +12,10 @@ import java.nio.charset.StandardCharsets;
 
 final class WeReadApi implements LibrarySync.Api {
     private static final String URL_STRING = "https://i.weread.qq.com/api/agent/gateway";
-    interface Profiles {
-        UpdateConfiguration.Profile current();
-        void refresh();
-    }
+    interface Profiles { UpdateConfiguration.Profile current(); }
     interface Transport { Response send(JSONObject body) throws Exception; }
     private final Profiles profiles;
     private final Transport transport;
-    private boolean refreshedAfterUpgrade;
 
     WeReadApi(String key, Profiles profiles) {
         this(profiles, body -> post(key, body));
@@ -32,30 +28,18 @@ final class WeReadApi implements LibrarySync.Api {
 
     @Override
     public JSONObject call(String name, JSONObject parameters) throws Exception {
-        for (int upgradeAttempt = 0; upgradeAttempt < 2; upgradeAttempt++) {
-            UpdateConfiguration.Profile profile = profiles.current();
-            JSONObject body = request(name, parameters, profile);
-            Response response = sendWithRetry(body);
-            if (response.json.has("upgrade_info") && !response.json.isNull("upgrade_info")) {
-                if (!refreshedAfterUpgrade) {
-                    refreshedAfterUpgrade = true;
-                    profiles.refresh();
-                    UpdateConfiguration.Profile updated = profiles.current();
-                    if (UpdateConfiguration.compare(updated.version, profile.version) > 0) continue;
-                }
-                throw new UpgradeRequiredException();
-            }
-            if (response.code < 200 || response.code >= 300) {
-                throw new IllegalStateException("接口返回 HTTP " + response.code + "："
-                        + response.json.optString("errmsg", "请检查密钥或网络"));
-            }
-            if (response.json.has("errcode") && response.json.optInt("errcode") != 0) {
-                throw new IllegalStateException(response.json.optString("errmsg", "接口错误")
-                        + " (" + response.json.optInt("errcode") + ")");
-            }
-            return response.json;
+        JSONObject body = request(name, parameters, profiles.current());
+        Response response = sendWithRetry(body);
+        if (response.code < 200 || response.code >= 300) {
+            throw new IllegalStateException("接口返回 HTTP " + response.code + "："
+                    + response.json.optString("errmsg", "请检查密钥或网络"));
         }
-        throw new UpgradeRequiredException();
+        if (response.json.has("errcode") && response.json.optInt("errcode") != 0) {
+            throw new IllegalStateException(response.json.optString("errmsg", "接口错误")
+                    + " (" + response.json.optInt("errcode") + ")");
+        }
+        // The gateway can include an upgrade notice alongside usable business data.
+        return response.json;
     }
 
     private Response sendWithRetry(JSONObject body) throws Exception {
@@ -123,11 +107,5 @@ final class WeReadApi implements LibrarySync.Api {
         final int code;
         final JSONObject json;
         Response(int code, JSONObject json) { this.code = code; this.json = json; }
-    }
-
-    static final class UpgradeRequiredException extends Exception {
-        UpgradeRequiredException() {
-            super("微信读书接口需要新的适配。请在“我的”检查更新后重试，已保存的笔记仍可查看。");
-        }
     }
 }
