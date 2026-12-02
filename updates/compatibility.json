@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "revision": 13,
+  "revision": 14,
   "app": {
-    "versionCode": 14,
-    "versionName": "1.2.11",
+    "versionCode": 15,
+    "versionName": "1.2.12",
     "updateUrl": "https://github.com/zk1047740032/WeNotes/releases",
-    "releaseNotes": "- 修复书籍详情中阅读时长错误显示为“0时0分”的问题，正确展示实际累计阅读时长。\n- 兼容处理旧版保存的错误时长缓存，联网重新打开书籍详情后获取并显示正确时长。",
+    "releaseNotes": "- 移除应用内的底部小弹窗，包括进入笔记阅读页、翻到首尾页，以及复制、收藏和保存时的浮动提示。\n- 图片保存结果和应用更新错误直接显示在对应页面上。",
     "apk": {
-      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.2.11/WeNote-1.2.11.apk",
-      "size": 3357732,
-      "sha256": "48f0617a485e5123edf29853b187ec309b362f22595c8e00ae772f07962d1f82",
+      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.2.12/WeNote-1.2.12.apk",
+      "size": 3355856,
+      "sha256": "617e1550c9f7baa3799a3e15021fc8485f686e8b149779e4b58512ecd278f85b",
       "signerSha256": "7fa56310217debfb9b53b33c7c944be31eee842bfe53f8cbe0eea777aa3a69e5"
     }
   },
