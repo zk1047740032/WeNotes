@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fitsSystemWindows="true" android:orientation="vertical">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+    android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
         android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="20dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
             android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/search_background"
@@ -15,10 +15,8 @@
                 android:imeOptions="actionDone" android:importantForAutofill="no" android:textSize="14sp"
                 android:textColor="@color/text_primary" android:textColorHint="@color/text_hint" />
         </LinearLayout>
-        <TextView android:id="@+id/shelf_summary" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" android:textSize="12sp" android:textColor="@color/text_secondary" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp"
-            android:layout_marginTop="4dp" android:orientation="horizontal">
+            android:layout_marginTop="12dp" android:orientation="horizontal">
             <Button android:id="@+id/recent_tab" style="@style/ReadingTab" android:layout_width="0dp"
                 android:layout_height="match_parent" android:layout_weight="4" android:text="@string/recent_tab" />
             <Button android:id="@+id/favorites_tab" style="@style/ReadingTab" android:layout_width="0dp"
@@ -42,11 +40,12 @@
             <GridView android:id="@+id/book_list" android:layout_width="match_parent" android:layout_height="match_parent"
                 android:numColumns="3" android:stretchMode="columnWidth" android:horizontalSpacing="16dp"
                 android:verticalSpacing="24dp" android:listSelector="@drawable/text_button_background"
-                android:clipToPadding="false" android:paddingTop="2dp" android:paddingBottom="20dp" android:scrollbars="none" />
+                android:clipToPadding="false" android:paddingTop="2dp" android:paddingBottom="88dp" android:scrollbars="none" />
             <TextView android:id="@+id/library_empty" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:layout_marginBottom="@dimen/nav_clearance"
                 android:gravity="center" android:padding="24dp" android:text="@string/loading_library"
                 android:textSize="15sp" android:textColor="@color/text_secondary" android:lineSpacingExtra="6dp" />
         </FrameLayout>
     </LinearLayout>
     <include layout="@layout/bottom_navigation" />
-</LinearLayout>
+</FrameLayout>

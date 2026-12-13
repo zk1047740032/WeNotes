@@ -1,6 +1,7 @@
 package com.wenotes.app;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -8,10 +9,14 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+
+import androidx.core.view.ViewCompat;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -52,7 +57,7 @@ public final class ConnectionActivity extends Activity {
         findViewById(R.id.open_app_update).setOnClickListener(view -> openAppUpdate());
         findViewById(R.id.save_sync).setOnClickListener(view -> saveAndSync());
         findViewById(R.id.clear_data).setOnClickListener(view -> clearData());
-        findViewById(R.id.open_key_help).setOnClickListener(view -> openKeyHelp());
+        findViewById(R.id.show_key_help).setOnClickListener(view -> showKeyHelp());
         findViewById(R.id.weread_tab).setOnClickListener(view -> selectTab(WEREAD));
         findViewById(R.id.ai_tab).setOnClickListener(view -> selectTab(AI));
         findViewById(R.id.save_ai_key).setOnClickListener(view -> saveAiKey());
@@ -108,6 +113,40 @@ public final class ConnectionActivity extends Activity {
         statePrefs.unregisterOnSharedPreferenceChangeListener(stateListener);
         updatePrefs.unregisterOnSharedPreferenceChangeListener(updateListener);
         super.onStop();
+    }
+
+    private void showKeyHelp() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_key_help);
+        View overlay = dialog.findViewById(R.id.key_help_backdrop);
+        View card = dialog.findViewById(R.id.key_help_card);
+        TextView helpUrl = dialog.findViewById(R.id.key_help_url);
+        helpUrl.setTextIsSelectable(true);
+        card.setClipToOutline(true);
+        ViewCompat.setAccessibilityPaneTitle(card, getString(R.string.key_help_title));
+        if (getResources().getConfiguration().screenWidthDp > 460) {
+            card.getLayoutParams().width = Math.round(420 * getResources().getDisplayMetrics().density);
+        }
+
+        overlay.setOnClickListener(view -> dialog.cancel());
+        dialog.findViewById(R.id.close_key_help).setOnClickListener(view -> dialog.dismiss());
+        dialog.findViewById(R.id.open_key_help).setOnClickListener(view -> {
+            dialog.dismiss();
+            openKeyHelp();
+        });
+
+        Window window = dialog.getWindow();
+        window.setBackgroundDrawableResource(android.R.color.transparent);
+        window.getDecorView().setPadding(0, 0, 0, 0);
+        window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        overlay.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (left != oldLeft || top != oldTop || right != oldRight || bottom != oldBottom) {
+                FrostedBackdrop.apply(overlay, getWindow().getDecorView());
+            }
+        });
+        dialog.show();
+        window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT);
     }
 
     private void openKeyHelp() {

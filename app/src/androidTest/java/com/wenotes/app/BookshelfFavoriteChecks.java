@@ -46,7 +46,8 @@ final class BookshelfFavoriteChecks {
     private void run() throws Throwable {
         shelf = (BookshelfActivity) instrumentation.startActivitySync(new Intent(context, BookshelfActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        await(() -> ((TextView) shelf.findViewById(R.id.shelf_summary)).length() > 0);
+        TextView empty = shelf.findViewById(R.id.library_empty);
+        await(() -> !context.getString(R.string.loading_library).contentEquals(empty.getText()));
         ShelfBook book = new ShelfBook(ID, "双层藏书框测试", "手势验证", "book", true, 1, 0, 0,
                 "", System.currentTimeMillis() / 1000);
         onMain(() -> {

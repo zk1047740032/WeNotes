@@ -2,10 +2,14 @@
 <resources>
     <color name="primary">#3F6FE5</color>
     <color name="primary_dark">#1D2C48</color>
-    <color name="background">#F3F7FC</color>
+    <color name="background">#F4F5F7</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_tint">#EAF1FD</color>
-    <color name="search_surface">#EAF0F8</color>
+    <color name="nav_shadow">#3D67A5</color>
+    <color name="search_surface">#ECEDF1</color>
+    <color name="icon_blue_top">#51A4F2</color>
+    <color name="icon_blue_bottom">#3495F0</color>
+    <color name="tab_selected">#2486E0</color>
     <color name="outline">#E3EAF5</color>
     <color name="quote_accent">#C5D7FF</color>
     <color name="reading_bar_top">#309FFF</color>

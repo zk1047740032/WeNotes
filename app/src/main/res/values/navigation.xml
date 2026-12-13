@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="nav_indicator_space">6dp</dimen>
+    <!-- Leave room at the end of scrolling content for the capsule and its bottom gap. -->
+    <dimen name="nav_clearance">68dp</dimen>
+    <style name="FloatingNavItem">
+        <item name="android:layout_width">74dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:tint">@color/nav_icon_tint</item>
+        <item name="android:tintMode">src_atop</item>
+        <item name="android:background">@drawable/nav_icon_background</item>
+        <item name="android:foreground">?android:attr/selectableItemBackground</item>
+    </style>
+</resources>

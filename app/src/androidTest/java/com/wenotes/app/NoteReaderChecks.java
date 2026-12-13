@@ -60,7 +60,8 @@ final class NoteReaderChecks {
         shelf = (BookshelfActivity) instrumentation.startActivitySync(new Intent(context, BookshelfActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         instrumentation.waitForIdleSync();
-        await("initial shelf", () -> ((TextView) shelf.findViewById(R.id.shelf_summary)).length() > 0);
+        TextView empty = shelf.findViewById(R.id.library_empty);
+        await("initial shelf", () -> !context.getString(R.string.loading_library).contentEquals(empty.getText()));
         LibrarySnapshot fixture = fixture();
         prepareShelf(fixture);
         Instrumentation.ActivityMonitor notesMonitor = instrumentation.addMonitor(BookNotesActivity.class.getName(), null, false);

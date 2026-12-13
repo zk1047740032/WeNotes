@@ -3,11 +3,8 @@ package com.wenotes.app;
 import android.animation.ValueAnimator;
 import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -95,7 +92,7 @@ final class ReadingCardDialog extends Dialog {
             int left = (overlay.getWidth() - width) / 2;
             int top = (overlay.getHeight() - height) / 2;
             expanded.set(left, top, left + width, top + height);
-            frostBackground(overlayPosition);
+            FrostedBackdrop.apply(overlay, source.getRootView());
             source.setVisibility(View.INVISIBLE);
             animateBounds(origin, expanded, false);
         });
@@ -120,63 +117,6 @@ final class ReadingCardDialog extends Dialog {
         source.setVisibility(View.VISIBLE);
         super.dismiss();
         if (overlay != null) overlay.setBackground(null);
-    }
-
-    private void frostBackground(int[] overlayPosition) {
-        // A small snapshot keeps blur inexpensive and works on every supported Android version.
-        int width = Math.max(1, (overlay.getWidth() + 5) / 6);
-        int height = Math.max(1, (overlay.getHeight() + 5) / 6);
-        Bitmap backdrop = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(backdrop);
-        canvas.drawColor(getContext().getColor(R.color.background));
-        canvas.save();
-        canvas.scale((float) width / overlay.getWidth(), (float) height / overlay.getHeight());
-        View home = source.getRootView();
-        int[] homePosition = new int[2];
-        home.getLocationOnScreen(homePosition);
-        canvas.translate(homePosition[0] - overlayPosition[0], homePosition[1] - overlayPosition[1]);
-        home.draw(canvas);
-        canvas.restore();
-        int[] pixels = new int[width * height];
-        int[] buffer = new int[pixels.length];
-        backdrop.getPixels(pixels, 0, width, 0, 0, width, height);
-        int radius = Math.max(1, dp(12) / 6);
-        // Three box passes approximate a soft Gaussian blur; clamp edges to avoid dark borders.
-        for (int pass = 0; pass < 3; pass++) {
-            blur(pixels, buffer, width, height, radius, true);
-            blur(buffer, pixels, width, height, radius, false);
-        }
-        backdrop.setPixels(pixels, 0, width, 0, 0, width, height);
-        canvas.drawColor(Color.argb(72, 255, 255, 255));
-        BitmapDrawable background = new BitmapDrawable(getContext().getResources(), backdrop);
-        background.setFilterBitmap(true);
-        background.setGravity(Gravity.FILL);
-        overlay.setBackground(background);
-    }
-
-    private static void blur(int[] input, int[] output, int width, int height, int radius, boolean horizontal) {
-        int length = horizontal ? width : height;
-        int lines = horizontal ? height : width;
-        int step = horizontal ? 1 : width;
-        int count = radius * 2 + 1;
-        for (int line = 0; line < lines; line++) {
-            int start = horizontal ? line * width : line;
-            int red = 0, green = 0, blue = 0;
-            for (int i = -radius; i <= radius; i++) {
-                int color = input[start + Math.max(0, Math.min(length - 1, i)) * step];
-                red += Color.red(color);
-                green += Color.green(color);
-                blue += Color.blue(color);
-            }
-            for (int i = 0; i < length; i++) {
-                output[start + i * step] = Color.rgb(red / count, green / count, blue / count);
-                int leaving = input[start + Math.max(0, i - radius) * step];
-                int entering = input[start + Math.min(length - 1, i + radius + 1) * step];
-                red += Color.red(entering) - Color.red(leaving);
-                green += Color.green(entering) - Color.green(leaving);
-                blue += Color.blue(entering) - Color.blue(leaving);
-            }
-        }
     }
 
     private void animateBounds(Rect from, Rect to, boolean dismissAfter) {

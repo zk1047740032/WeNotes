@@ -34,7 +34,6 @@ public final class BookshelfActivity extends LibraryActivity {
     private Map<String, ShelfBook> favoriteBooks = new LinkedHashMap<>();
     private final Map<String, ShelfBook> cachedBooks = new LinkedHashMap<>();
     private EditText search;
-    private TextView summary;
     private TextView empty;
 
     @Override
@@ -51,7 +50,6 @@ public final class BookshelfActivity extends LibraryActivity {
         favoriteStore = new FavoriteStore(this);
         coverLoader = new CoverLoader(this);
         search = findViewById(R.id.book_search);
-        summary = findViewById(R.id.shelf_summary);
         empty = findViewById(R.id.library_empty);
         GridView list = findViewById(R.id.book_list);
         list.setNumColumns(getResources().getConfiguration().screenWidthDp >= 600 ? 4 : 3);
@@ -114,19 +112,12 @@ public final class BookshelfActivity extends LibraryActivity {
             }
         }
         visibleBooks.clear();
-        int total = 0;
         for (ShelfBook book : candidates) {
             if (book.noteCount() <= 0) continue;
-            total++;
             if (query.isEmpty() || (book.title + " " + book.author).toLowerCase(Locale.ROOT).contains(query)) {
                 visibleBooks.add(book);
             }
         }
-        String count = selectedTab == RECENT ? getString(R.string.recent_total, periodLabel(), total)
-                : getString(R.string.favorites_total, total);
-        summary.setText(selectedTab == RECENT && snapshot.complete && !snapshot.recentReadingAvailable
-                ? getString(R.string.recent_reading_unavailable)
-                : query.isEmpty() ? count : getString(R.string.filtered_count, count, visibleBooks.size()));
         if (selectedTab == FAVORITES) {
             empty.setText(query.isEmpty() ? R.string.empty_favorites : R.string.no_matching_books);
         } else if (!snapshot.complete) {
@@ -197,7 +188,9 @@ public final class BookshelfActivity extends LibraryActivity {
                             favoriteStore.toggle(book);
                             showLibrary();
                         } catch (IllegalStateException error) {
-                            summary.setText(R.string.favorite_save_failed);
+                            TextView hint = findViewById(R.id.library_hint);
+                            hint.setText(R.string.favorite_save_failed);
+                            hint.setVisibility(View.VISIBLE);
                         }
                     } : null);
             cover.setOnClickListener(button -> startActivity(new Intent(BookshelfActivity.this, BookNotesActivity.class)
