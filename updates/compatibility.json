@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "revision": 15,
+  "revision": 16,
   "app": {
-    "versionCode": 16,
-    "versionName": "1.2.13",
+    "versionCode": 17,
+    "versionName": "1.2.14",
     "updateUrl": "https://github.com/zk1047740032/WeNotes/releases",
-    "releaseNotes": "- 适配微信读书接口 1.0.6，恢复书架、笔记与阅读统计同步。\n- 收到微信读书的接口升级提示时，继续使用已成功返回的数据完成同步。",
+    "releaseNotes": "- 底部导航改为悬浮圆角栏，选中的图标下方会显示蓝色圆点。\n- 调整页面背景、搜索框和图标配色，让界面更接近微信读书。\n- 移除书架搜索框下方的数量统计，给书籍列表留出更多空间。\n- 在「我的 → 微信读书」中，点击「填写 API Key」右上角的问号，就能在圆角磨砂弹窗中查看获取步骤、复制网址或打开官方页面。",
     "apk": {
-      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.2.13/WeNote-1.2.13.apk",
-      "size": 3355532,
-      "sha256": "d334fe3135aa107515fc7d5cfdf783082f931f31b0cce4a0402b271102aaf3d9",
+      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.2.14/WeNote-1.2.14.apk",
+      "size": 3359206,
+      "sha256": "4470fab07841c77729a29af198ebc50195c911eea15a9857a9f8dafc46d885d3",
       "signerSha256": "7fa56310217debfb9b53b33c7c944be31eee842bfe53f8cbe0eea777aa3a69e5"
     }
   },
