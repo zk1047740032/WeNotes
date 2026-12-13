@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "revision": 16,
+  "revision": 17,
   "app": {
-    "versionCode": 17,
-    "versionName": "1.2.14",
+    "versionCode": 18,
+    "versionName": "1.3.0",
     "updateUrl": "https://github.com/zk1047740032/WeNotes/releases",
-    "releaseNotes": "- 底部导航改为悬浮圆角栏，选中的图标下方会显示蓝色圆点。\n- 调整页面背景、搜索框和图标配色，让界面更接近微信读书。\n- 移除书架搜索框下方的数量统计，给书籍列表留出更多空间。\n- 在「我的 → 微信读书」中，点击「填写 API Key」右上角的问号，就能在圆角磨砂弹窗中查看获取步骤、复制网址或打开官方页面。",
+    "releaseNotes": "- WeNote 换上「白纸蓝墨」新图标。白底上的蓝色荧光笔划出一道蓝青渐变线，呼应阅读页的配色。",
     "apk": {
-      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.2.14/WeNote-1.2.14.apk",
-      "size": 3359206,
-      "sha256": "4470fab07841c77729a29af198ebc50195c911eea15a9857a9f8dafc46d885d3",
+      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.3.0/WeNote-1.3.0.apk",
+      "size": 2759310,
+      "sha256": "0f137ab1bbfc96f21963daaa45192e063eb4b33be7cf0782302f6085f1eceacb",
       "signerSha256": "7fa56310217debfb9b53b33c7c944be31eee842bfe53f8cbe0eea777aa3a69e5"
     }
   },
