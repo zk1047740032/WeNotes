@@ -24,7 +24,7 @@ public final class HighlightWidgetProvider extends AppWidgetProvider {
             SyncWorker.schedule(context);
             if (highlights.isEmpty() && (store.lastSync() == 0L
                     || System.currentTimeMillis() - store.lastSync() > 6L * 60L * 60L * 1000L)) {
-                SyncWorker.syncNow(context);
+                SyncWorker.syncNow(context, false);
             }
         }
     }

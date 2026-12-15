@@ -178,7 +178,6 @@ public final class ConnectionActivity extends Activity {
                 }
                 keyField.setText("");
             }
-            store.setStatus(getString(R.string.waiting_sync));
             SyncWorker.schedule(this);
             SyncWorker.syncNow(this);
             HighlightWidgetProvider.renderAll(this);
@@ -233,9 +232,16 @@ public final class ConnectionActivity extends Activity {
         aiKeyStatus.setText(hasAiKey ? R.string.ai_key_saved : R.string.key_not_saved);
         findViewById(R.id.clear_ai_key).setVisibility(hasAiKey ? View.VISIBLE : View.GONE);
         long synced = store.lastSync();
+        long attempted = statePrefs.getLong("last_attempt", 0);
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.CHINA);
         String status = ApiUpdateManager.readableSyncStatus(store.status());
+        if (attempted != 0) {
+            String source = getString(statePrefs.getBoolean("manual_attempt", false)
+                    ? R.string.sync_manual : R.string.sync_automatic);
+            status = getString(R.string.sync_status_with_attempt, status, source, format.format(new Date(attempted)));
+        }
         if (synced != 0) {
-            String time = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.CHINA).format(new Date(synced));
+            String time = format.format(new Date(synced));
             status = getString(R.string.sync_status_with_time, status, time);
         }
         syncStatus.setText(status);

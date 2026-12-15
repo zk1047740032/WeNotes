@@ -35,6 +35,12 @@ public final class AppUpdateInstrumentation extends Instrumentation {
     @Override public void onStart() {
         Bundle result = new Bundle();
         try {
+            if (arguments != null && "true".equals(arguments.getString("syncRecovery"))) {
+                test("syncCheckpointAndAttemptStatus", this::exerciseSyncRecovery);
+                result.putString("stream", "\nPassed Android sync recovery and status checks.\n");
+                finish(Activity.RESULT_OK, result);
+                return;
+            }
             if (arguments != null && "true".equals(arguments.getString("bookshelfFavorite"))) {
                 result.putString("stream", "\nPassed " + BookshelfFavoriteChecks.run(this) + " bookshelf favorite checks.\n");
                 finish(Activity.RESULT_OK, result);
@@ -120,6 +126,48 @@ public final class AppUpdateInstrumentation extends Instrumentation {
         } catch (Throwable failure) {
             result.putString("stream", "\nUpdate check failed: " + failure + "\n");
             finish(Activity.RESULT_CANCELED, result);
+        }
+    }
+
+    private void exerciseSyncRecovery() throws Exception {
+        Context context = getTargetContext();
+        SharedPreferences prefs = context.getSharedPreferences("highlight_state", Context.MODE_PRIVATE);
+        Map<String, ?> original = prefs.getAll();
+        HighlightStore store = new HighlightStore(context);
+        long generation = store.generation();
+        File temp = java.nio.file.Files.createTempDirectory(context.getCacheDir().toPath(), "sync-test").toFile();
+        SyncJournal journal = new SyncJournal(temp, generation, store::generation);
+        Activity[] screen = new Activity[1];
+        try {
+            LibrarySnapshot sample = new LibrarySync((name, params) -> {
+                if (name.equals("/shelf/sync")) return new JSONObject("{\"books\":[]}");
+                if (name.equals("/user/notebooks")) return new JSONObject(
+                        "{\"books\":[{\"bookId\":\"a\",\"sort\":10,\"noteCount\":1}]}");
+                return new JSONObject("{\"updated\":[{\"bookmarkId\":\"1\",\"markText\":\"原文\"}]}");
+            }, () -> false, message -> {}).fetch(LibrarySnapshot.empty(), 0, 12345, journal);
+            journal.save(sample);
+            SyncJournal reopened = new SyncJournal(temp, generation, store::generation);
+            require("原文".equals(reopened.read("a").notes.get(0).quote));
+            prefs.edit().putLong("last_sync", 1000000L).commit();
+            store.beginAttempt(generation, false);
+            store.setStatus("同步失败：/book/bookmarklist · HTTP 499：请求频率超限", generation);
+            require(store.lastSync() == 1000000L);
+            screen[0] = startActivitySync(new Intent(context, ConnectionActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            waitForIdleSync();
+            android.widget.TextView status = screen[0].findViewById(R.id.sync_status);
+            String text = status.getText().toString();
+            require(text.contains("/book/bookmarklist") && text.contains("499")
+                    && text.contains("最近尝试（自动）") && text.contains("上次同步成功"));
+            store.beginAttempt(generation, true);
+            waitForIdleSync();
+            require(status.getText().toString().contains("最近尝试（手动）"));
+        } finally {
+            if (screen[0] != null) runOnMainSync(() -> screen[0].finish());
+            restore(prefs, original);
+            journal.clear();
+            new File(temp, "sync-pending").delete();
+            temp.delete();
         }
     }
 

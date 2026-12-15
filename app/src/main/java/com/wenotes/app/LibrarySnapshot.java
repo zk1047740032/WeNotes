@@ -52,7 +52,7 @@ final class LibrarySnapshot {
         for (ShelfBook book : books) bookArray.put(book.toJson());
         for (BookNote note : notes) noteArray.put(note.toJson());
         for (Highlight highlight : highlights) highlightArray.put(highlight.toJson());
-        return new JSONObject().put("version", 4).put("complete", complete)
+        return new JSONObject().put("version", 5).put("complete", complete)
                 .put("recentReadingAvailable", recentReadingAvailable)
                 .put("books", bookArray).put("notes", noteArray).put("highlights", highlightArray)
                 .put("readingStatistics", readingStatistics == null ? JSONObject.NULL : readingStatistics.toJson());

@@ -66,6 +66,34 @@ public final class WeReadApiTest {
     }
 
     @Test
+    public void rateLimitReportsOnlyEndpointAndDoesNotRetry() throws Exception {
+        AtomicInteger requests = new AtomicInteger();
+        WeReadApi api = new WeReadApi(() -> PROFILE, body -> {
+            requests.incrementAndGet();
+            return new WeReadApi.Response(499, new JSONObject().put("errmsg", "请求频率超限"));
+        });
+        Exception failure = assertThrows(IllegalStateException.class, () ->
+                api.call("/review/list/mine", new JSONObject().put("bookid", "private")));
+        assertEquals("/review/list/mine · HTTP 499：请求频率超限", failure.getMessage());
+        assertEquals(1, requests.get());
+    }
+
+    @Test
+    public void spacingWaitsBetweenStartsAndHonorsCancellation() throws Exception {
+        WeReadApi.RequestSpacing spacing = new WeReadApi.RequestSpacing(25);
+        long before = System.nanoTime();
+        spacing.await();
+        spacing.await();
+        assertTrue(System.nanoTime() - before >= 25_000_000L);
+        Thread.currentThread().interrupt();
+        try {
+            assertThrows(InterruptedException.class, spacing::await);
+        } finally {
+            Thread.interrupted();
+        }
+    }
+
+    @Test
     public void interruptedSyncDoesNotMakeRequest() {
         AtomicInteger requests = new AtomicInteger();
         WeReadApi api = new WeReadApi(() -> PROFILE, body -> {

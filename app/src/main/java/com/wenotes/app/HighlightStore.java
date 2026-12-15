@@ -112,6 +112,15 @@ final class HighlightStore {
         return prefs.getLong("last_sync", 0L);
     }
 
+    void beginAttempt(long generation, boolean manual) {
+        synchronized (LOCK) {
+            if (generation != generation()) return;
+            prefs.edit().putLong("last_attempt", System.currentTimeMillis())
+                    .putBoolean("manual_attempt", manual)
+                    .putString("status", "正在检查同步适配更新…").apply();
+        }
+    }
+
     void clear() {
         synchronized (LOCK) {
             long nextGeneration = generation() + 1;
@@ -121,6 +130,7 @@ final class HighlightStore {
             CoverLoader.clear(context);
             context.getSharedPreferences("book_details", Context.MODE_PRIVATE).edit().clear().apply();
             prefs.edit().clear().putLong("generation", nextGeneration).apply();
+            new SyncJournal(context.getFilesDir(), nextGeneration, this::generation).clear();
         }
     }
 }

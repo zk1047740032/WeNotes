@@ -96,7 +96,10 @@
     <string name="key_invalid_prefix">API Key 应以 wrk- 开头</string>
     <string name="save_key_failed">无法保存密钥：%1$s</string>
     <string name="clear_data_failed">清除失败：%1$s</string>
-    <string name="sync_status_with_time">%1$s\n上次同步：%2$s</string>
+    <string name="sync_manual">手动</string>
+    <string name="sync_automatic">自动</string>
+    <string name="sync_status_with_attempt">%1$s\n最近尝试（%2$s）：%3$s</string>
+    <string name="sync_status_with_time">%1$s\n上次同步成功：%2$s</string>
     <string name="update_title">应用与同步更新</string>
     <string name="check_updates">检查更新</string>
     <string name="checking_updates">正在检查…</string>

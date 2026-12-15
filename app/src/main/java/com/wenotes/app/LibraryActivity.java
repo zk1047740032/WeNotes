@@ -72,7 +72,6 @@ abstract class LibraryActivity extends Activity {
             startActivity(new Intent(this, ConnectionActivity.class));
             return;
         }
-        store.setStatus(getString(R.string.waiting_sync));
         SyncWorker.schedule(this);
         SyncWorker.syncNow(this);
     }

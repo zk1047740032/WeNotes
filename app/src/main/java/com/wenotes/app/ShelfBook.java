@@ -15,6 +15,9 @@ final class ShelfBook {
     final int highlightCount;
     final int reviewCount;
     final int bookmarkCount;
+    // WeRead's notebook sort value (seconds) and our last detail fetch (milliseconds).
+    final long notebookSort;
+    final long checkedAt;
 
     ShelfBook(String id, String title, String author, String kind, boolean onShelf,
               int highlightCount, int reviewCount, int bookmarkCount) {
@@ -28,6 +31,13 @@ final class ShelfBook {
 
     ShelfBook(String id, String title, String author, String kind, boolean onShelf,
               int highlightCount, int reviewCount, int bookmarkCount, String cover, long lastReadAt) {
+        this(id, title, author, kind, onShelf, highlightCount, reviewCount, bookmarkCount,
+                cover, lastReadAt, 0, 0);
+    }
+
+    private ShelfBook(String id, String title, String author, String kind, boolean onShelf,
+                      int highlightCount, int reviewCount, int bookmarkCount, String cover,
+                      long lastReadAt, long notebookSort, long checkedAt) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -38,6 +48,8 @@ final class ShelfBook {
         this.highlightCount = highlightCount;
         this.reviewCount = reviewCount;
         this.bookmarkCount = bookmarkCount;
+        this.notebookSort = notebookSort;
+        this.checkedAt = checkedAt;
     }
 
     int noteCount() {
@@ -49,20 +61,26 @@ final class ShelfBook {
         return new ShelfBook(id, info == null ? title : info.optString("title", title),
                 info == null ? author : info.optString("author", author), kind, onShelf,
                 entry.optInt("noteCount"), entry.optInt("reviewCount"), entry.optInt("bookmarkCount"),
-                info == null ? cover : info.optString("cover", cover), lastReadAt);
+                info == null ? cover : info.optString("cover", cover), lastReadAt, entry.optLong("sort"), 0);
+    }
+
+    ShelfBook checkedAt(long time) {
+        return new ShelfBook(id, title, author, kind, onShelf, highlightCount, reviewCount,
+                bookmarkCount, cover, lastReadAt, notebookSort, time);
     }
 
     JSONObject toJson() throws JSONException {
         return new JSONObject().put("id", id).put("title", title).put("author", author)
                 .put("kind", kind).put("onShelf", onShelf).put("highlightCount", highlightCount)
                 .put("reviewCount", reviewCount).put("bookmarkCount", bookmarkCount).put("cover", cover)
-                .put("lastReadAt", lastReadAt);
+                .put("lastReadAt", lastReadAt).put("notebookSort", notebookSort).put("checkedAt", checkedAt);
     }
 
     static ShelfBook fromJson(JSONObject json) {
         return new ShelfBook(json.optString("id"), json.optString("title", "未知书籍"),
                 json.optString("author"), json.optString("kind", "book"), json.optBoolean("onShelf"),
                 json.optInt("highlightCount"), json.optInt("reviewCount"), json.optInt("bookmarkCount"),
-                json.optString("cover"), json.optLong("lastReadAt"));
+                json.optString("cover"), json.optLong("lastReadAt"),
+                json.optLong("notebookSort"), json.optLong("checkedAt"));
     }
 }
