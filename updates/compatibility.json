@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "revision": 17,
+  "revision": 18,
   "app": {
-    "versionCode": 18,
-    "versionName": "1.3.0",
+    "versionCode": 19,
+    "versionName": "1.3.1",
     "updateUrl": "https://github.com/zk1047740032/WeNotes/releases",
-    "releaseNotes": "- WeNote 换上「白纸蓝墨」新图标。白底上的蓝色荧光笔划出一道蓝青渐变线，呼应阅读页的配色。",
+    "releaseNotes": "- 笔记改为按书增量同步。优先更新新增和有变化的书，旧笔记分批复查，减少重复下载。\n- 保留每 6 小时的自动同步，错开手动和自动任务，拉开请求间隔，降低触发限流的概率。\n- 遇到限流或网络中断，下次同步会接着处理未完成的书。同步成功前仍可查看上次保存的笔记。\n- 「我的 → 微信读书」分别显示最近一次尝试的时间、方式和上次成功时间。接口报错时可以看到具体是哪个接口。",
     "apk": {
-      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.3.0/WeNote-1.3.0.apk",
-      "size": 2759310,
-      "sha256": "0f137ab1bbfc96f21963daaa45192e063eb4b33be7cf0782302f6085f1eceacb",
+      "url": "https://github.com/zk1047740032/WeNotes/releases/download/v1.3.1/WeNote-1.3.1.apk",
+      "size": 2765910,
+      "sha256": "9085c775e1b58f2e21f037e7104b6122249c27aa827f3fefdb69faf11457c943",
       "signerSha256": "7fa56310217debfb9b53b33c7c944be31eee842bfe53f8cbe0eea777aa3a69e5"
     }
   },
